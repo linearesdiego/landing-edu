@@ -1,0 +1,8 @@
+## Pages
+- [`}](/contacto): No description available
+- [Comunidad NODOS - Conectando Educadores](/comunidad): Únete a la comunidad NODOS. Accede a recursos exclusivos, eventos y conecta con otros educadores.
+- [NODOS EdTech - Educación conectada de calidad](/home): Transformamos la gestión educativa con tecnología innovadora.
+- [Plataforma NODOS - Ecosistema Educativo Integral](/plataforma): Conocé las funcionalidades de NODOS para escuelas privadas y ministerios de educación.
+- [Política de Privacidad - NODOS EdTech](/privacy): Política de privacidad y manejo de datos de NODOS EdTech.
+- [Términos de Servicio - NODOS EdTech](/terms): Términos y condiciones de uso de la plataforma NODOS EdTech.
+- [Untitled Page](/nosotros): Conocé al equipo detrás de la transformación educativa en LATAM.

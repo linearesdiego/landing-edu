@@ -1,0 +1,255 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 20 30% 96%;
+    --foreground: 240 10% 8%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 8%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 8%;
+    --primary: 0 79% 52%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 20 95% 60%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 220 13% 94%;
+    --muted-foreground: 240 5% 38%;
+    --accent: 220 13% 94%;
+    --accent-foreground: 240 10% 8%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 240 6% 88%;
+    --input: 240 6% 88%;
+    --ring: 0 79% 52%;
+    --radius: 1rem;
+
+    /* Glass tokens */
+    --bg-base: #f6f1ef;
+    --glass: rgba(255, 255, 255, 0.5);
+    --glass-strong: rgba(255, 255, 255, 0.72);
+    --glass-border: rgba(255, 255, 255, 0.75);
+    --glass-hairline: rgba(24, 16, 16, 0.07);
+    --glass-shadow: 0 10px 40px -12px rgba(120, 30, 20, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    --glass-spot: rgba(229, 38, 37, 0.1);
+    --grid-line: rgba(24, 16, 16, 0.05);
+  }
+
+  .dark {
+    --background: 270 10% 3%;
+    --foreground: 0 0% 100%;
+    --card: 270 8% 7%;
+    --card-foreground: 0 0% 100%;
+    --popover: 270 8% 6%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 0 79% 52%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 20 95% 60%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 240 5% 16%;
+    --muted-foreground: 240 5% 66%;
+    --accent: 240 5% 16%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 240 5% 18%;
+    --input: 240 5% 18%;
+    --ring: 0 79% 52%;
+
+    --bg-base: #07060a;
+    --glass: rgba(255, 255, 255, 0.04);
+    --glass-strong: rgba(18, 16, 22, 0.62);
+    --glass-border: rgba(255, 255, 255, 0.09);
+    --glass-hairline: rgba(255, 255, 255, 0.06);
+    --glass-shadow: 0 12px 48px -16px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    --glass-spot: rgba(229, 38, 37, 0.16);
+    --grid-line: rgba(255, 255, 255, 0.035);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: "Lato", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    overflow-x: clip;
+    background-color: var(--bg-base);
+    @apply text-foreground antialiased;
+    transition: background-color 0.5s ease, color 0.5s ease;
+  }
+
+  ::selection {
+    background: #e52625;
+    color: #fff;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    text-wrap: balance;
+  }
+}
+
+@layer components {
+  /* ---------- Glass surfaces ---------- */
+  .glass {
+    position: relative;
+    background: var(--glass);
+    -webkit-backdrop-filter: blur(20px) saturate(170%);
+    backdrop-filter: blur(20px) saturate(170%);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+  }
+
+  .glass-strong {
+    position: relative;
+    background: var(--glass-strong);
+    -webkit-backdrop-filter: blur(28px) saturate(180%);
+    backdrop-filter: blur(28px) saturate(180%);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+  }
+
+  /* Luminous gradient edge (sits on top of a .glass element) */
+  .glass-edge::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(140deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 35%, rgba(255, 255, 255, 0) 65%, rgba(229, 38, 37, 0.45));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .dark .glass-edge::before {
+    background: linear-gradient(140deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0) 35%, rgba(255, 255, 255, 0) 65%, rgba(229, 38, 37, 0.45));
+  }
+
+  /* Cursor spotlight, driven by --mx / --my set from JS */
+  .spotlight::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), var(--glass-spot), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+  }
+
+  .spotlight:hover::after {
+    opacity: 1;
+  }
+
+  /* Rotating conic border for hero CTAs / highlight panels */
+  .conic-border {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .conic-border::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1.5px;
+    background: conic-gradient(from var(--angle), transparent 0deg, #e52625 60deg, #b21d1d 120deg, transparent 180deg, transparent 360deg);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: rotate-angle 6s linear infinite;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .text-brand-gradient {
+    background-image: linear-gradient(100deg, #c21f1f 0%, #e52625 35%, #ff4b47 55%, #e52625 75%, #c21f1f 100%);
+    background-size: 220% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shine 7s linear infinite;
+  }
+
+  /* Variante más luminosa del rojo, para títulos sobre video o fondos oscuros */
+  .brand-gradient-on-dark {
+    background-image: linear-gradient(100deg, #ff3b38 0%, #ff5a56 35%, #ff7f7b 55%, #ff5a56 75%, #ff3b38 100%);
+  }
+
+  .text-outline {
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(24, 16, 16, 0.14);
+  }
+
+  .dark .text-outline {
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.1);
+  }
+
+  .bg-grid {
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  .mask-fade-edges {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  }
+
+  .mask-radial {
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, #000 30%, transparent 75%);
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, #000 30%, transparent 75%);
+  }
+
+  .noise {
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.55'/></svg>");
+  }
+
+  /* Superficies de papel: siempre claras, aunque el sitio esté en modo oscuro */
+  .on-paper {
+    --background: 0 0% 100%;
+    --foreground: 240 10% 8%;
+    --muted-foreground: 240 5% 38%;
+    --border: 240 6% 70%;
+    --input: 240 6% 70%;
+    --destructive: 0 74% 42%;
+  }
+
+  .container-custom {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+}
+
+@property --angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes rotate-angle {
+  to { --angle: 360deg; }
+}
+
+@keyframes shine {
+  to { background-position: 220% center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
